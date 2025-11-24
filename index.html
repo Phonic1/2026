@@ -126,6 +126,7 @@
       
       .hc-mode .square.green { background-color: #22c55e; border-color: #fff; }
     </style>
+<link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <div id="root"></div>
@@ -200,15 +201,1584 @@
         const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-        // Curated list of primary school appropriate words
-        const KID_FRIENDLY_WORDS = [
-            "Curious", "Brave", "Discover", "Imagine", "Respect", 
-            "Kindness", "Explore", "Create", "Effort", "Focus",
-            "Gentle", "Honest", "Listen", "Share", "Friend",
-            "Idea", "Nature", "Protect", "Wonder", "Puzzle",
-            "Team", "Value", "Growth", "Calm", "Bright",
-            "Energy", "Learn", "Dream", "Helpful", "Smart"
-        ];
+        // LOCAL DICTIONARY DATA
+        const LOCAL_DICTIONARY = [
+  {
+    word: "curious",
+    partsOfSpeech: ["adjective"],
+    definition: "wanting to know or learn more about something",
+    examples: "The curious student asked many questions in class."
+  },
+  {
+    word: "brave",
+    partsOfSpeech: ["adjective"],
+    definition: "showing courage and not being easily scared",
+    examples: "She was brave when she answered the hard question."
+  },
+  {
+    word: "timid",
+    partsOfSpeech: ["adjective"],
+    definition: "shy and not very confident",
+    examples: "The timid boy spoke quietly to the teacher."
+  },
+  {
+    word: "polite",
+    partsOfSpeech: ["adjective"],
+    definition: "showing good manners and respect to others",
+    examples: "It is polite to say please and thank you."
+  },
+  {
+    word: "respect",
+    partsOfSpeech: ["noun", "verb"],
+    definition: "a feeling of care for someone; to treat someone as important",
+    examples: {
+      noun: "The class showed respect by listening quietly.",
+      verb: "We should respect our classmates and teachers."
+    }
+  },
+  {
+    word: "confident",
+    partsOfSpeech: ["adjective"],
+    definition: "sure of yourself and your abilities",
+    examples: "He felt confident before his class presentation."
+  },
+  {
+    word: "proud",
+    partsOfSpeech: ["adjective"],
+    definition: "feeling pleased about something you or someone else did well",
+    examples: "I am proud of my neat handwriting."
+  },
+  {
+    word: "responsible",
+    partsOfSpeech: ["adjective"],
+    definition: "able to be trusted to do what you should do",
+    examples: "She is responsible and always finishes her homework."
+  },
+  {
+    word: "creative",
+    partsOfSpeech: ["adjective"],
+    definition: "good at using imagination to make new things",
+    examples: "He had a creative idea for the art project."
+  },
+  {
+    word: "patient",
+    partsOfSpeech: ["adjective"],
+    definition: "able to wait calmly without getting upset",
+    examples: "You need to be patient when you are in a long line."
+  },
+  {
+    word: "grateful",
+    partsOfSpeech: ["adjective"],
+    definition: "feeling thankful for something",
+    examples: "I am grateful for my friends and family."
+  },
+  {
+    word: "fair",
+    partsOfSpeech: ["adjective"],
+    definition: "treating people equally and not cheating",
+    examples: "The teacher made a fair decision during the game."
+  },
+  {
+    word: "generous",
+    partsOfSpeech: ["adjective"],
+    definition: "willing to share or give more than expected",
+    examples: "He was generous and shared his snacks."
+  },
+  {
+    word: "honest",
+    partsOfSpeech: ["adjective"],
+    definition: "telling the truth and not cheating or stealing",
+    examples: "She was honest and admitted her mistake."
+  },
+  {
+    word: "clumsy",
+    partsOfSpeech: ["adjective"],
+    definition: "moving in a way that is not graceful and causes accidents",
+    examples: "He felt clumsy when he dropped his books."
+  },
+  {
+    word: "serious",
+    partsOfSpeech: ["adjective"],
+    definition: "not joking; showing that something is important",
+    examples: "The teacher used a serious voice during the safety talk."
+  },
+  {
+    word: "calm",
+    partsOfSpeech: ["adjective", "verb"],
+    definition: "relaxed and not upset; to make someone less upset",
+    examples: {
+      adjective: "She stayed calm during the fire drill.",
+      verb: "The teacher tried to calm the noisy class."
+    }
+  },
+  {
+    word: "brilliant",
+    partsOfSpeech: ["adjective"],
+    definition: "very clever or very bright",
+    examples: "That was a brilliant solution to the puzzle."
+  },
+  {
+    word: "determined",
+    partsOfSpeech: ["adjective"],
+    definition: "not giving up easily; wanting to keep trying",
+    examples: "He was determined to finish his project on time."
+  },
+  {
+    word: "gentle",
+    partsOfSpeech: ["adjective"],
+    definition: "kind and careful, not rough",
+    examples: "Be gentle when you hold the classroom iPad."
+  },
+  {
+    word: "helpful",
+    partsOfSpeech: ["adjective"],
+    definition: "willing to help others",
+    examples: "The class was helpful when we cleaned the room."
+  },
+  {
+    word: "bold",
+    partsOfSpeech: ["adjective"],
+    definition: "not afraid to take risks or speak up",
+    examples: "The bold student volunteered to go first."
+  },
+  {
+    word: "cautious",
+    partsOfSpeech: ["adjective"],
+    definition: "careful to avoid danger or mistakes",
+    examples: "He was cautious when crossing the busy road."
+  },
+  {
+    word: "jealous",
+    partsOfSpeech: ["adjective"],
+    definition: "feeling upset because someone has something you want",
+    examples: "She felt jealous when her friend got a new bike."
+  },
+  {
+    word: "relieved",
+    partsOfSpeech: ["adjective"],
+    definition: "feeling happy because something bad did not happen",
+    examples: "He was relieved when the test was over."
+  },
+  {
+    word: "excited",
+    partsOfSpeech: ["adjective"],
+    definition: "very happy and eager about something",
+    examples: "The students were excited for the school trip."
+  },
+  {
+    word: "anxious",
+    partsOfSpeech: ["adjective"],
+    definition: "worried or nervous about what might happen",
+    examples: "She felt anxious before her oral presentation."
+  },
+  {
+    word: "lazy",
+    partsOfSpeech: ["adjective"],
+    definition: "not liking to work or be active",
+    examples: "He felt lazy and did not want to clean his desk."
+  },
+  {
+    word: "mysterious",
+    partsOfSpeech: ["adjective"],
+    definition: "strange or hard to understand or explain",
+    examples: "There was a mysterious noise in the hallway."
+  },
+  {
+    word: "ancient",
+    partsOfSpeech: ["adjective"],
+    definition: "very old and from a long time ago",
+    examples: "We learned about ancient Egyptian pyramids."
+  },
+  {
+    word: "modern",
+    partsOfSpeech: ["adjective"],
+    definition: "from the present or recent times; not old-fashioned",
+    examples: "The library has modern computers for students."
+  },
+  {
+    word: "average",
+    partsOfSpeech: ["adjective", "noun"],
+    definition: "usual or normal; the result of adding and dividing",
+    examples: {
+      adjective: "The weather today is just average, not too hot.",
+      noun: "We found the average of the three test scores."
+    }
+  },
+  {
+    word: "massive",
+    partsOfSpeech: ["adjective"],
+    definition: "very large and heavy",
+    examples: "The massive elephant walked slowly."
+  },
+  {
+    word: "tiny",
+    partsOfSpeech: ["adjective"],
+    definition: "very small",
+    examples: "She found a tiny ant on her pencil."
+  },
+  {
+    word: "fragile",
+    partsOfSpeech: ["adjective"],
+    definition: "easy to break or damage",
+    examples: "The glass beaker is fragile, so handle it carefully."
+  },
+  {
+    word: "sturdy",
+    partsOfSpeech: ["adjective"],
+    definition: "strong and not easily broken",
+    examples: "The sturdy chair did not wobble."
+  },
+  {
+    word: "confusing",
+    partsOfSpeech: ["adjective"],
+    definition: "hard to understand",
+    examples: "The directions were confusing at first."
+  },
+  {
+    word: "clear",
+    partsOfSpeech: ["adjective"],
+    definition: "easy to see or understand",
+    examples: "The teacher gave clear instructions."
+  },
+  {
+    word: "disappointed",
+    partsOfSpeech: ["adjective"],
+    definition: "sad because something did not happen as you hoped",
+    examples: "He was disappointed when the game was canceled."
+  },
+  {
+    word: "thrilled",
+    partsOfSpeech: ["adjective"],
+    definition: "very excited and happy",
+    examples: "She was thrilled to win the spelling bee."
+  },
+  {
+    word: "steady",
+    partsOfSpeech: ["adjective"],
+    definition: "firm and not shaking or changing",
+    examples: "Hold the ruler steady while you draw the line."
+  },
+  {
+    word: "wild",
+    partsOfSpeech: ["adjective"],
+    definition: "living in nature; not tamed; uncontrolled",
+    examples: "We saw a wild kangaroo near the road."
+  },
+  {
+    word: "rare",
+    partsOfSpeech: ["adjective"],
+    definition: "not happening or found very often",
+    examples: "It is rare to see snow in our town."
+  },
+  {
+    word: "common",
+    partsOfSpeech: ["adjective"],
+    definition: "happening or found often",
+    examples: "It is common for students to bring water bottles."
+  },
+  {
+    word: "disagree",
+    partsOfSpeech: ["verb"],
+    definition: "to have a different opinion",
+    examples: "We disagree about which sport is the best."
+  },
+  {
+    word: "whisper",
+    partsOfSpeech: ["verb", "noun"],
+    definition: "to speak very softly; a soft, quiet voice",
+    examples: {
+      verb: "Please whisper so you don’t disturb other classes.",
+      noun: "She spoke in a whisper during the movie."
+    }
+  },
+  {
+    word: "suggest",
+    partsOfSpeech: ["verb"],
+    definition: "to give an idea or plan for others to think about",
+    examples: "I suggest we start with the easiest question."
+  },
+  {
+    word: "explain",
+    partsOfSpeech: ["verb"],
+    definition: "to make something clear so others understand",
+    examples: "Can you explain how you solved the problem?"
+  },
+  {
+    word: "compare",
+    partsOfSpeech: ["verb"],
+    definition: "to look for how things are the same or different",
+    examples: "We will compare the two characters in the story."
+  },
+  {
+    word: "imagine",
+    partsOfSpeech: ["verb"],
+    definition: "to form a picture or idea in your mind",
+    examples: "Imagine what our school will be like in 50 years."
+  },
+  {
+    word: "improve",
+    partsOfSpeech: ["verb"],
+    definition: "to make something better",
+    examples: "Practicing every day will improve your reading."
+  },
+  {
+    word: "encourage",
+    partsOfSpeech: ["verb"],
+    definition: "to give someone support or confidence",
+    examples: "The teacher will encourage you to try your best."
+  },
+  {
+    word: "interrupt",
+    partsOfSpeech: ["verb"],
+    definition: "to stop someone while they are speaking or doing something",
+    examples: "It is rude to interrupt when someone is talking."
+  },
+  {
+    word: "protect",
+    partsOfSpeech: ["verb"],
+    definition: "to keep someone or something safe",
+    examples: "We protect our skin by wearing sunscreen."
+  },
+  {
+    word: "decide",
+    partsOfSpeech: ["verb"],
+    definition: "to choose something after thinking",
+    examples: "She must decide which book to borrow."
+  },
+  {
+    word: "celebrate",
+    partsOfSpeech: ["verb"],
+    definition: "to do something enjoyable because of a special day or event",
+    examples: "We will celebrate the end of term with a party."
+  },
+  {
+    word: "solve",
+    partsOfSpeech: ["verb"],
+    definition: "to find the answer to a problem",
+    examples: "Can you solve this math question?"
+  },
+  {
+    word: "organize",
+    partsOfSpeech: ["verb"],
+    definition: "to arrange or put things in order",
+    examples: "Please organize your desk before you go home."
+  },
+  {
+    word: "borrow",
+    partsOfSpeech: ["verb"],
+    definition: "to take and use something that belongs to someone else and return it later",
+    examples: "May I borrow a pencil, please?"
+  },
+  {
+    word: "return",
+    partsOfSpeech: ["verb"],
+    definition: "to give or go back again",
+    examples: "Remember to return your library books on time."
+  },
+  {
+    word: "collect",
+    partsOfSpeech: ["verb"],
+    definition: "to bring things together in one place",
+    examples: "I will collect the worksheets after the test."
+  },
+  {
+    word: "connect",
+    partsOfSpeech: ["verb"],
+    definition: "to join together",
+    examples: "We connect the wires to make the light turn on."
+  },
+  {
+    word: "choose",
+    partsOfSpeech: ["verb"],
+    definition: "to pick one thing from a group",
+    examples: "You may choose any book from the shelf."
+  },
+  {
+    word: "predict",
+    partsOfSpeech: ["verb"],
+    definition: "to say what you think will happen",
+    examples: "Predict what might happen in the next chapter."
+  },
+  {
+    word: "argue",
+    partsOfSpeech: ["verb"],
+    definition: "to disagree with someone using reasons or words",
+    examples: "The brothers argue about whose turn it is."
+  },
+  {
+    word: "support",
+    partsOfSpeech: ["verb", "noun"],
+    definition: "to help or hold up; help that is given",
+    examples: {
+      verb: "Friends support each other during hard times.",
+      noun: "She thanked her parents for their support."
+    }
+  },
+  {
+    word: "focus",
+    partsOfSpeech: ["verb", "noun"],
+    definition: "to pay close attention; the main point of attention",
+    examples: {
+      verb: "Please focus on your writing.",
+      noun: "The focus of the lesson is fractions."
+    }
+  },
+  {
+    word: "discuss",
+    partsOfSpeech: ["verb"],
+    definition: "to talk about something with another person or group",
+    examples: "We will discuss the story in small groups."
+  },
+  {
+    word: "create",
+    partsOfSpeech: ["verb"],
+    definition: "to make something new",
+    examples: "Use the blocks to create your own design."
+  },
+  {
+    word: "behave",
+    partsOfSpeech: ["verb"],
+    definition: "to act in a certain way, especially to follow rules",
+    examples: "Please behave during the assembly."
+  },
+  {
+    word: "inspect",
+    partsOfSpeech: ["verb"],
+    definition: "to look at something carefully",
+    examples: "The scientist will inspect the rock samples."
+  },
+  {
+    word: "observe",
+    partsOfSpeech: ["verb"],
+    definition: "to watch carefully",
+    examples: "We will observe the insects with a magnifying glass."
+  },
+  {
+    word: "explore",
+    partsOfSpeech: ["verb"],
+    definition: "to travel through or study a place to learn about it",
+    examples: "We explore the school garden for science."
+  },
+  {
+    word: "measure",
+    partsOfSpeech: ["verb", "noun"],
+    definition: "to find the size or amount of something; a unit or tool for finding size",
+    examples: {
+      verb: "Measure the length of your desk with a ruler.",
+      noun: "A meter is a measure of length."
+    }
+  },
+  {
+    word: "calculate",
+    partsOfSpeech: ["verb"],
+    definition: "to work out a number or answer using math",
+    examples: "Use your calculator to calculate the total."
+  },
+  {
+    word: "gather",
+    partsOfSpeech: ["verb"],
+    definition: "to bring people or things together",
+    examples: "The students gather in the hall for assembly."
+  },
+  {
+    word: "announce",
+    partsOfSpeech: ["verb"],
+    definition: "to tell something to many people",
+    examples: "The principal will announce the winners."
+  },
+  {
+    word: "remind",
+    partsOfSpeech: ["verb"],
+    definition: "to help someone remember something",
+    examples: "Please remind me to bring the permission slip."
+  },
+  {
+    word: "organised",
+    partsOfSpeech: ["adjective"],
+    definition: "neat and planned; having things in order",
+    examples: "His notebook is very organised and easy to read."
+  },
+  {
+    word: "noisy",
+    partsOfSpeech: ["adjective"],
+    definition: "making a lot of sound",
+    examples: "The cafeteria was noisy at lunchtime."
+  },
+  {
+    word: "silent",
+    partsOfSpeech: ["adjective"],
+    definition: "very quiet; making no sound",
+    examples: "The classroom was silent during the test."
+  },
+  {
+    word: "crowded",
+    partsOfSpeech: ["adjective"],
+    definition: "full of people, with little space",
+    examples: "The bus was crowded after school."
+  },
+  {
+    word: "empty",
+    partsOfSpeech: ["adjective"],
+    definition: "having nothing inside",
+    examples: "The box was empty after we used all the pencils."
+  },
+  {
+    word: "lucky",
+    partsOfSpeech: ["adjective"],
+    definition: "having good things happen by chance",
+    examples: "He felt lucky to find a coin on the ground."
+  },
+  {
+    word: "unlucky",
+    partsOfSpeech: ["adjective"],
+    definition: "having bad things happen by chance",
+    examples: "It was unlucky that it rained on sports day."
+  },
+  {
+    word: "tidy",
+    partsOfSpeech: ["adjective", "verb"],
+    definition: "neat and in order; to make something neat",
+    examples: {
+      adjective: "Her desk is always tidy.",
+      verb: "We tidy the room before going home."
+    }
+  },
+  {
+    word: "messy",
+    partsOfSpeech: ["adjective"],
+    definition: "not neat; dirty or untidy",
+    examples: "The art table was messy after the lesson."
+  },
+  {
+    word: "brilliant",
+    partsOfSpeech: ["adjective"],
+    definition: "very smart or very bright",
+    examples: "She had a brilliant idea for the project."
+  },
+  {
+    word: "shimmer",
+    partsOfSpeech: ["verb"],
+    definition: "to shine with a soft, unsteady light",
+    examples: "Stars shimmer in the night sky."
+  },
+  {
+    word: "chilly",
+    partsOfSpeech: ["adjective"],
+    definition: "a little cold",
+    examples: "It was chilly outside, so he wore a jumper."
+  },
+  {
+    word: "boiling",
+    partsOfSpeech: ["adjective"],
+    definition: "very hot",
+    examples: "It felt boiling on the playground at lunchtime."
+  },
+  {
+    word: "flexible",
+    partsOfSpeech: ["adjective"],
+    definition: "able to bend easily; able to change plans",
+    examples: "The schedule is flexible if we need more time."
+  },
+  {
+    word: "fierce",
+    partsOfSpeech: ["adjective"],
+    definition: "very strong or violent",
+    examples: "The fierce storm shook the windows."
+  },
+  {
+    word: "gentleman",
+    partsOfSpeech: ["noun"],
+    definition: "a kind and polite man",
+    examples: "He was a true gentleman and held the door open."
+  },
+  {
+    word: "citizen",
+    partsOfSpeech: ["noun"],
+    definition: "a person who belongs to a country or community",
+    examples: "Each citizen must follow the laws."
+  },
+  {
+    word: "village",
+    partsOfSpeech: ["noun"],
+    definition: "a small town in the countryside",
+    examples: "Her grandparents live in a quiet village."
+  },
+  {
+    word: "journey",
+    partsOfSpeech: ["noun"],
+    definition: "a trip from one place to another",
+    examples: "The bus journey to camp took two hours."
+  },
+  {
+    word: "adventure",
+    partsOfSpeech: ["noun"],
+    definition: "an exciting and sometimes risky experience",
+    examples: "Exploring the forest felt like an adventure."
+  },
+  {
+    word: "planet",
+    partsOfSpeech: ["noun"],
+    definition: "a large round object in space that moves around a star",
+    examples: "Earth is the planet we live on."
+  },
+  {
+    word: "galaxy",
+    partsOfSpeech: ["noun"],
+    definition: "a huge group of stars and planets in space",
+    examples: "The Milky Way is the galaxy that holds our solar system."
+  },
+  {
+    word: "distance",
+    partsOfSpeech: ["noun"],
+    definition: "how far it is from one place to another",
+    examples: "We measured the distance between the cones."
+  },
+  {
+    word: "energy",
+    partsOfSpeech: ["noun"],
+    definition: "the power to do work or be active",
+    examples: "Running uses a lot of energy."
+  },
+  {
+    word: "temperature",
+    partsOfSpeech: ["noun"],
+    definition: "how hot or cold something is",
+    examples: "We checked the temperature with a thermometer."
+  },
+  {
+    word: "ability",
+    partsOfSpeech: ["noun"],
+    definition: "the skill to do something",
+    examples: "She has the ability to run very fast."
+  },
+  {
+    word: "effort",
+    partsOfSpeech: ["noun"],
+    definition: "hard work used to do something",
+    examples: "Your effort on this project really shows."
+  },
+  {
+    word: "strength",
+    partsOfSpeech: ["noun"],
+    definition: "the power to move or lift things; a good quality",
+    examples: "Kindness is one of his strengths."
+  },
+  {
+    word: "weakness",
+    partsOfSpeech: ["noun"],
+    definition: "a part of you that is not very strong or good",
+    examples: "Spelling is her weakness, but she is improving."
+  },
+  {
+    word: "relationship",
+    partsOfSpeech: ["noun"],
+    definition: "the way people or things are connected",
+    examples: "We talked about the relationship between the characters."
+  },
+  {
+    word: "environment",
+    partsOfSpeech: ["noun"],
+    definition: "the air, land, water, and living things around us",
+    examples: "We must care for our environment."
+  },
+  {
+    word: "community",
+    partsOfSpeech: ["noun"],
+    definition: "a group of people who live or work together",
+    examples: "Our school is an important part of the community."
+  },
+  {
+    word: "equipment",
+    partsOfSpeech: ["noun"],
+    definition: "the tools or things needed for a job",
+    examples: "The sports equipment is stored in the shed."
+  },
+  {
+    word: "pattern",
+    partsOfSpeech: ["noun"],
+    definition: "something that repeats in a regular way",
+    examples: "We saw a pattern in the numbers on the chart."
+  },
+  {
+    word: "solution",
+    partsOfSpeech: ["noun"],
+    definition: "the answer to a problem",
+    examples: "He found a clever solution to the puzzle."
+  },
+  {
+    word: "opinion",
+    partsOfSpeech: ["noun"],
+    definition: "what you think or believe about something",
+    examples: "Everyone shared an opinion about the story."
+  },
+  {
+    word: "fact",
+    partsOfSpeech: ["noun"],
+    definition: "something that is true and can be proven",
+    examples: "It is a fact that water freezes at 0 degrees Celsius."
+  },
+  {
+    word: "danger",
+    partsOfSpeech: ["noun"],
+    definition: "the chance of being hurt",
+    examples: "Running in the hallway can cause danger."
+  },
+  {
+    word: "safety",
+    partsOfSpeech: ["noun"],
+    definition: "being protected from harm",
+    examples: "We wear helmets for safety when we ride bikes."
+  },
+  {
+    word: "talent",
+    partsOfSpeech: ["noun"],
+    definition: "a natural skill or ability",
+    examples: "She has a talent for drawing."
+  },
+  {
+    word: "habit",
+    partsOfSpeech: ["noun"],
+    definition: "something you do often, usually without thinking",
+    examples: "Brushing your teeth every night is a good habit."
+  },
+  {
+    word: "schedule",
+    partsOfSpeech: ["noun"],
+    definition: "a plan that shows when things will happen",
+    examples: "Our class schedule shows when we have each subject."
+  },
+  {
+    word: "task",
+    partsOfSpeech: ["noun"],
+    definition: "a job or piece of work to do",
+    examples: "Your task is to finish the worksheet."
+  },
+  {
+    word: "goal",
+    partsOfSpeech: ["noun"],
+    definition: "something you want to do or achieve",
+    examples: "His goal is to read every night."
+  },
+  {
+    word: "challenge",
+    partsOfSpeech: ["noun", "verb"],
+    definition: "a difficult task; to invite someone to try something hard",
+    examples: {
+      noun: "Learning long division was a challenge.",
+      verb: "I challenge you to beat your best score."
+    }
+  },
+  {
+    word: "choice",
+    partsOfSpeech: ["noun"],
+    definition: "the act of picking between things",
+    examples: "You have a choice of two books to read."
+  },
+  {
+    word: "result",
+    partsOfSpeech: ["noun"],
+    definition: "what happens because of something else",
+    examples: "The result of his studying was a high score."
+  },
+  {
+    word: "temperature",
+    partsOfSpeech: ["noun"],
+    definition: "how hot or cold something is",
+    examples: "The nurse checked his temperature with a thermometer."
+  },
+  {
+    word: "audience",
+    partsOfSpeech: ["noun"],
+    definition: "a group of people watching or listening",
+    examples: "The audience clapped at the end of the play."
+  },
+  {
+    word: "character",
+    partsOfSpeech: ["noun"],
+    definition: "a person or animal in a story",
+    examples: "My favourite character is the brave hero."
+  },
+  {
+    word: "setting",
+    partsOfSpeech: ["noun"],
+    definition: "the time and place where a story happens",
+    examples: "We described the setting of the book together."
+  },
+  {
+    word: "headline",
+    partsOfSpeech: ["noun"],
+    definition: "the title of a news story or article",
+    examples: "Write a catchy headline for your newspaper report."
+  },
+  {
+  word: "observe",
+  partsOfSpeech: ["verb"],
+  definition: "to watch something carefully",
+  examples: "We observe the sky to see how clouds move."
+},
+{
+  word: "approach",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to come closer; a way of doing something",
+  examples: {
+    verb: "The dog will approach if you stay calm.",
+    noun: "Her approach to solving problems is very creative."
+  }
+},
+{
+  word: "arrival",
+  partsOfSpeech: ["noun"],
+  definition: "when someone or something reaches a place",
+  examples: "We clapped at the arrival of the guest speaker."
+},
+{
+  word: "assist",
+  partsOfSpeech: ["verb"],
+  definition: "to help someone do something",
+  examples: "Can you assist me with carrying these books?"
+},
+{
+  word: "attention",
+  partsOfSpeech: ["noun"],
+  definition: "the act of focusing on something",
+  examples: "Please pay attention to the instructions."
+},
+{
+  word: "attract",
+  partsOfSpeech: ["verb"],
+  definition: "to pull towards; to make someone interested",
+  examples: "Bright flowers attract bees."
+},
+{
+  word: "balance",
+  partsOfSpeech: ["noun", "verb"],
+  definition: "the ability to stay upright; to keep steady",
+  examples: {
+    noun: "Gymnasts have excellent balance.",
+    verb: "Balance the ruler on your finger."
+  }
+},
+{
+  word: "brief",
+  partsOfSpeech: ["adjective", "verb"],
+  definition: "short in time; to give information quickly",
+  examples: {
+    adjective: "We had a brief meeting after lunch.",
+    verb: "The teacher will brief the class on the rules."
+  }
+},
+{
+  word: "capable",
+  partsOfSpeech: ["adjective"],
+  definition: "having the skill or ability to do something",
+  examples: "You are capable of solving tricky problems."
+},
+{
+  word: "careless",
+  partsOfSpeech: ["adjective"],
+  definition: "not paying enough attention; making mistakes",
+  examples: "Careless errors can change your whole answer."
+},
+{
+  word: "central",
+  partsOfSpeech: ["adjective"],
+  definition: "in the middle; the most important part",
+  examples: "The central idea of the story is friendship."
+},
+{
+  word: "conflict",
+  partsOfSpeech: ["noun"],
+  definition: "a disagreement or struggle",
+  examples: "There was a conflict between the characters."
+},
+{
+  word: "confuse",
+  partsOfSpeech: ["verb"],
+  definition: "to mix things up or make them unclear",
+  examples: "Too many instructions can confuse students."
+},
+{
+  word: "consider",
+  partsOfSpeech: ["verb"],
+  definition: "to think carefully about something",
+  examples: "Please consider your options before choosing."
+},
+{
+  word: "constant",
+  partsOfSpeech: ["adjective"],
+  definition: "happening all the time; not changing",
+  examples: "The fan makes a constant humming sound."
+},
+{
+  word: "contrast",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to show differences; a difference between things",
+  examples: {
+    verb: "Contrast the two pictures by looking at the colours.",
+    noun: "There is a strong contrast between night and day."
+  }
+},
+{
+  word: "cooperate",
+  partsOfSpeech: ["verb"],
+  definition: "to work together toward a goal",
+  examples: "We must cooperate to finish the project."
+},
+{
+  word: "curiosity",
+  partsOfSpeech: ["noun"],
+  definition: "a desire to know or learn something",
+  examples: "Her curiosity led her to ask many questions."
+},
+{
+  word: "decrease",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to become less; the amount that becomes less",
+  examples: {
+    verb: "The temperature will decrease tonight.",
+    noun: "There was a decrease in noise after the bell."
+  }
+},
+{
+  word: "delicate",
+  partsOfSpeech: ["adjective"],
+  definition: "easy to break or damage",
+  examples: "The butterfly's wings are delicate."
+},
+{
+  word: "demand",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to strongly ask for something; a strong need",
+  examples: {
+    verb: "He will demand a fair turn in the game.",
+    noun: "There is high demand for new books."
+  }
+},
+{
+  word: "depend",
+  partsOfSpeech: ["verb"],
+  definition: "to need someone or something",
+  examples: "Plants depend on sunlight to grow."
+},
+{
+  word: "describe",
+  partsOfSpeech: ["verb"],
+  definition: "to tell about something using words",
+  examples: "Describe how the main character changed."
+},
+{
+  word: "develop",
+  partsOfSpeech: ["verb"],
+  definition: "to grow or make something better",
+  examples: "Writers develop their ideas into stories."
+},
+{
+  word: "digest",
+  partsOfSpeech: ["verb"],
+  definition: "to break down food in the body",
+  examples: "Your stomach helps you digest food."
+},
+{
+  word: "distant",
+  partsOfSpeech: ["adjective"],
+  definition: "far away",
+  examples: "They could see a distant mountain."
+},
+{
+  word: "divide",
+  partsOfSpeech: ["verb"],
+  definition: "to split something into parts",
+  examples: "Divide the class into two teams."
+},
+{
+  word: "doubt",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to be unsure; a feeling of uncertainty",
+  examples: {
+    verb: "I doubt the storm will last all day.",
+    noun: "He had a doubt about the answer."
+  }
+},
+{
+  word: "drowsy",
+  partsOfSpeech: ["adjective"],
+  definition: "feeling sleepy",
+  examples: "The warm classroom made everyone drowsy."
+},
+{
+  word: "eager",
+  partsOfSpeech: ["adjective"],
+  definition: "very excited and ready to do something",
+  examples: "She was eager to start the science experiment."
+},
+{
+  word: "effect",
+  partsOfSpeech: ["noun"],
+  definition: "a result caused by something",
+  examples: "Exercise has a good effect on the body."
+},
+{
+  word: "effortless",
+  partsOfSpeech: ["adjective"],
+  definition: "done with no struggle or difficulty",
+  examples: "He made the kick look effortless."
+},
+{
+  word: "election",
+  partsOfSpeech: ["noun"],
+  definition: "an event where people vote for a leader",
+  examples: "Our class held an election for school captain."
+},
+{
+  word: "emerge",
+  partsOfSpeech: ["verb"],
+  definition: "to come out or appear",
+  examples: "A frog will emerge from the water soon."
+},
+{
+  word: "entire",
+  partsOfSpeech: ["adjective"],
+  definition: "whole or complete",
+  examples: "She read the entire book in one day."
+},
+{
+  word: "escape",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to get away from something; an act of getting away",
+  examples: {
+    verb: "The bird tried to escape the cage.",
+    noun: "He planned an escape from the maze."
+  }
+},
+{
+  word: "examine",
+  partsOfSpeech: ["verb"],
+  definition: "to look closely at something",
+  examples: "Scientists examine rocks to learn about Earth."
+},
+{
+  word: "extraordinary",
+  partsOfSpeech: ["adjective"],
+  definition: "very unusual or amazing",
+  examples: "The magic trick was extraordinary."
+},
+{
+  word: "familiar",
+  partsOfSpeech: ["adjective"],
+    definition: "known or easily recognized",
+    examples: "The song sounded familiar to me."
+},
+{
+  word: "fortunate",
+  partsOfSpeech: ["adjective"],
+  definition: "lucky; having good things happen",
+  examples: "We were fortunate to see a rainbow."
+},
+{
+  word: "fragile",
+  partsOfSpeech: ["adjective"],
+  definition: "easily broken",
+  examples: "Be careful—the vase is fragile."
+},
+{
+  word: "frequent",
+  partsOfSpeech: ["adjective"],
+  definition: "happening often",
+  examples: "He makes frequent visits to the library."
+},
+{
+  word: "glance",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to look quickly; a quick look",
+  examples: {
+    verb: "Glance at the board for the next question.",
+    noun: "He took a quick glance at his notes."
+  }
+},
+{
+  word: "goalkeeper",
+  partsOfSpeech: ["noun"],
+  definition: "the player who guards the goal in sports",
+  examples: "The goalkeeper blocked the shot."
+},
+{
+  word: "grasp",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to hold tightly; understanding of something",
+  examples: {
+    verb: "Grasp the rope firmly.",
+    noun: "She has a strong grasp of maths."
+  }
+},
+{
+  word: "hesitate",
+  partsOfSpeech: ["verb"],
+  definition: "to pause because you're unsure",
+  examples: "Don't hesitate to ask questions."
+},
+{
+  word: "hollow",
+  partsOfSpeech: ["adjective", "noun"],
+  definition: "empty inside; an empty space",
+  examples: {
+    adjective: "The log is hollow inside.",
+    noun: "There was a small hollow in the tree."
+  }
+},
+{
+  word: "identify",
+  partsOfSpeech: ["verb"],
+  definition: "to recognise or name something",
+  examples: "Can you identify the main theme?"
+},
+{
+  word: "ignore",
+  partsOfSpeech: ["verb"],
+  definition: "to pay no attention to something",
+  examples: "Ignore distractions during your work."
+},
+{
+  word: "include",
+  partsOfSpeech: ["verb"],
+  definition: "to have something as part of a whole",
+  examples: "Our lunchbox should include fruit."
+},
+{
+  word: "increase",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to become more; the amount of something growing",
+  examples: {
+    verb: "The noise will increase if we shout.",
+    noun: "There was an increase in attendance."
+  }
+},
+{
+  word: "inspire",
+  partsOfSpeech: ["verb"],
+  definition: "to make someone feel like doing something",
+  examples: "Great books inspire young readers."
+},
+{
+  word: "instruct",
+  partsOfSpeech: ["verb"],
+  definition: "to teach or tell someone how to do something",
+  examples: "I will instruct you on how to use the app."
+},
+{
+  word: "interrupt",
+  partsOfSpeech: ["verb"],
+  definition: "to stop someone from speaking",
+  examples: "Please don't interrupt your classmates."
+},
+{
+  word: "invisible",
+  partsOfSpeech: ["adjective"],
+  definition: "not able to be seen",
+  examples: "Air is invisible but all around us."
+},
+{
+  word: "join",
+  partsOfSpeech: ["verb"],
+  definition: "to become part of something",
+  examples: "Would you like to join our game?"
+},
+{
+  word: "journey",
+  partsOfSpeech: ["noun"],
+  definition: "a trip from one place to another",
+  examples: "Their journey took three days."
+},
+{
+  word: "lack",
+  partsOfSpeech: ["verb", "noun"],
+  definition: "to not have enough; a shortage",
+  examples: {
+    verb: "Some plants lack water in summer.",
+    noun: "A lack of sleep makes me tired."
+  }
+},
+{
+  word: "limb",
+  partsOfSpeech: ["noun"],
+  definition: "an arm or leg of a person or animal",
+  examples: "The koala held the branch with its limbs."
+},
+{
+  word: "location",
+  partsOfSpeech: ["noun"],
+  definition: "a place where something is",
+  examples: "The map shows the location of the treasure."
+},
+{
+  word: "manage",
+  partsOfSpeech: ["verb"],
+  definition: "to handle or control something",
+  examples: "I can manage my homework easily."
+},
+{
+  word: "mention",
+  partsOfSpeech: ["verb"],
+  definition: "to say something briefly",
+  examples: "Did the book mention the year it was set?"
+},
+{
+  word: "mood",
+  partsOfSpeech: ["noun"],
+  definition: "the way someone feels",
+  examples: "The music created a happy mood."
+},
+{
+  word: "muscular",
+  partsOfSpeech: ["adjective"],
+  definition: "having strong muscles",
+  examples: "The athlete had a muscular build."
+},
+{
+  word: "notice",
+  partsOfSpeech: ["verb"],
+  definition: "to see or become aware of something",
+  examples: "Did you notice the new classroom poster?"
+},
+{
+  word: "occasion",
+  partsOfSpeech: ["noun"],
+  definition: "a special event or time",
+  examples: "Her birthday was a joyful occasion."
+},
+{
+  word: "observe",
+  partsOfSpeech: ["verb"],
+  definition: "to watch something carefully",
+  examples: "We observe birds in science class."
+},
+{
+  word: "ordinary",
+  partsOfSpeech: ["adjective"],
+  definition: "normal or usual",
+  examples: "It was just an ordinary school day."
+},
+{
+  word: "participate",
+  partsOfSpeech: ["verb"],
+  definition: "to take part in something",
+  examples: "Everyone can participate in the game."
+},
+{
+  word: "patient",
+  partsOfSpeech: ["adjective"],
+  definition: "able to wait without getting upset",
+  examples: "You need to be patient in long lines."
+},
+{
+  word: "permanent",
+  partsOfSpeech: ["adjective"],
+  definition: "lasting forever or for a long time",
+  examples: "Marker stains can be permanent."
+},
+{
+  word: "predict",
+  partsOfSpeech: ["verb"],
+  definition: "to say what you think will happen",
+  examples: "Can you predict the ending?"
+},
+{
+  word: "prefer",
+  partsOfSpeech: ["verb"],
+  definition: "to like something more than something else",
+  examples: "I prefer reading to watching TV."
+},
+{
+  word: "pressure",
+  partsOfSpeech: ["noun"],
+  definition: "the force of something pushing",
+  examples: "Too much pressure can pop a balloon."
+},
+{
+  word: "previous",
+  partsOfSpeech: ["adjective"],
+  definition: "happening before something else",
+  examples: "The previous chapter explained this rule."
+},
+{
+  word: "primary",
+  partsOfSpeech: ["adjective"],
+  definition: "most important; first in order",
+  examples: "The primary goal is to stay safe."
+},
+{
+  word: "protective",
+  partsOfSpeech: ["adjective"],
+  definition: "keeping someone or something safe",
+  examples: "The helmet is protective gear."
+},
+{
+  word: "rapid",
+  partsOfSpeech: ["adjective"],
+  definition: "happening fast",
+  examples: "There was a rapid change in the weather."
+},
+{
+  word: "recall",
+  partsOfSpeech: ["verb"],
+  definition: "to remember something",
+  examples: "Try to recall the steps we used yesterday."
+},
+{
+  word: "reflect",
+  partsOfSpeech: ["verb"],
+  definition: "to think carefully; to bounce back light",
+  examples: "Take a moment to reflect on your work."
+},
+{
+  word: "require",
+  partsOfSpeech: ["verb"],
+  definition: "to need something",
+  examples: "This project will require teamwork."
+},
+{
+  word: "revise",
+  partsOfSpeech: ["verb"],
+  definition: "to improve or change something you wrote",
+  examples: "Revise your paragraph to make it clearer."
+},
+{
+  word: "scatter",
+  partsOfSpeech: ["verb"],
+  definition: "to throw or spread things in different directions",
+  examples: "The wind will scatter the leaves."
+},
+{
+  word: "select",
+  partsOfSpeech: ["verb"],
+  definition: "to choose something",
+  examples: "Select the correct answer."
+},
+{
+  word: "seldom",
+  partsOfSpeech: ["adjective"],
+  definition: "not often",
+  examples: "He seldom forgets his homework."
+},
+{
+  word: "separate",
+  partsOfSpeech: ["verb", "adjective"],
+  definition: "to divide into parts; apart from others",
+  examples: {
+    verb: "Separate the coloured blocks from the grey ones.",
+    adjective: "They sat at separate tables."
+  }
+},
+{
+  word: "shallow",
+  partsOfSpeech: ["adjective"],
+  definition: "not deep",
+  examples: "The water is shallow near the edge."
+},
+{
+  word: "shriek",
+  partsOfSpeech: ["verb"],
+  definition: "to scream loudly",
+  examples: "She let out a shriek when surprised."
+},
+{
+  word: "similar",
+  partsOfSpeech: ["adjective"],
+  definition: "almost the same",
+  examples: "These two shapes look similar."
+},
+{
+  word: "solution",
+  partsOfSpeech: ["noun"],
+  definition: "the answer to a problem",
+  examples: "He found a solution to the puzzle."
+},
+{
+  word: "soothe",
+  partsOfSpeech: ["verb"],
+  definition: "to calm or comfort someone",
+  examples: "Quiet music can soothe a baby."
+},
+{
+  word: "spectacular",
+  partsOfSpeech: ["adjective"],
+  definition: "amazing to look at",
+  examples: "The fireworks were spectacular."
+},
+{
+  word: "strategy",
+  partsOfSpeech: ["noun"],
+  definition: "a plan for winning or getting something done",
+  examples: "We used a strategy to solve the puzzle."
+},
+{
+  word: "sturdy",
+  partsOfSpeech: ["adjective"],
+  definition: "strong and not easily broken",
+  examples: "The desk is sturdy and well built."
+},
+{
+  word: "sudden",
+ partsOfSpeech: ["adjective"],
+definition: "happening quickly without warning",
+examples: "A sudden gust of wind blew the papers away."
+},
+{
+word: "supportive",
+partsOfSpeech: ["adjective"],
+definition: "helpful and encouraging",
+examples: "Her friends were very supportive during the play."
+},
+{
+word: "surface",
+partsOfSpeech: ["noun"],
+definition: "the outside or top layer of something",
+examples: "The surface of the desk was smooth."
+},
+{
+word: "survive",
+partsOfSpeech: ["verb"],
+definition: "to stay alive",
+examples: "Plants need water and sunlight to survive."
+},
+{
+word: "surround",
+partsOfSpeech: ["verb"],
+definition: "to be all around something",
+examples: "Trees surround the playground."
+},
+{
+word: "swift",
+partsOfSpeech: ["adjective"],
+definition: "happening or moving very quickly",
+examples: "The cheetah made a swift turn."
+},
+{
+word: "tension",
+partsOfSpeech: ["noun"],
+definition: "a feeling of stress or tightness",
+examples: "There was tension before the final goal."
+},
+{
+word: "terrify",
+partsOfSpeech: ["verb"],
+definition: "to scare someone very much",
+examples: "Thunder can terrify small animals."
+},
+{
+word: "threat",
+partsOfSpeech: ["noun"],
+definition: "something that may cause harm",
+examples: "Floods are a threat in heavy rain."
+},
+{
+word: "tiny",
+partsOfSpeech: ["adjective"],
+definition: "very small",
+examples: "The tiny insect crawled on the leaf."
+},
+{
+word: "tourist",
+partsOfSpeech: ["noun"],
+definition: "a person who travels for fun",
+examples: "Many tourists visit the museum each year."
+},
+{
+word: "tradition",
+partsOfSpeech: ["noun"],
+definition: "a way of doing things passed down over time",
+examples: "It is a tradition to sing on birthdays."
+},
+{
+word: "transport",
+partsOfSpeech: ["verb", "noun"],
+definition: "to move something from place to place; the system of travel",
+examples: {
+  verb: "Trucks transport goods across the country.",
+  noun: "Buses are a form of public transport."
+}
+},
+{
+word: "tremble",
+partsOfSpeech: ["verb"],
+definition: "to shake because of fear or cold",
+examples: "The puppy began to tremble in the storm."
+},
+{
+word: "triumph",
+partsOfSpeech: ["noun"],
+definition: "a great success or victory",
+examples: "Winning the tournament was a triumph."
+},
+{
+word: "unique",
+partsOfSpeech: ["adjective"],
+definition: "one of a kind",
+examples: "Your handwriting style is unique."
+},
+{
+word: "valuable",
+partsOfSpeech: ["adjective"],
+definition: "worth a lot; very important",
+examples: "Her bracelet is very valuable."
+},
+{
+word: "variety",
+partsOfSpeech: ["noun"],
+definition: "a number of different kinds",
+examples: "We ate a variety of fruits."
+},
+{
+word: "visible",
+partsOfSpeech: ["adjective"],
+definition: "able to be seen",
+examples: "Stars are visible at night."
+},
+{
+word: "wander",
+partsOfSpeech: ["verb"],
+definition: "to walk without a clear direction",
+examples: "Don't wander too far from the group."
+},
+{
+word: "wealth",
+partsOfSpeech: ["noun"],
+definition: "a large amount of money or valuable things",
+examples: "The king had great wealth."
+},
+{
+word: "whisper",
+partsOfSpeech: ["verb", "noun"],
+definition: "to speak quietly; a soft voice",
+examples: {
+  verb: "Please whisper during reading time.",
+  noun: "She spoke in a whisper."
+}
+},
+{
+word: "wildlife",
+partsOfSpeech: ["noun"],
+definition: "animals that live in nature",
+examples: "The park is home to lots of wildlife."
+},
+{
+word: "wilt",
+partsOfSpeech: ["verb"],
+definition: "to droop or bend down because of heat or lack of water",
+examples: "Flowers wilt without enough water."
+},
+{
+word: "worry",
+partsOfSpeech: ["verb"],
+definition: "to feel scared about what might happen",
+examples: "Try not to worry about the test."
+},
+{
+word: "youth",
+partsOfSpeech: ["noun"],
+definition: "the time when someone is young",
+examples: "He enjoyed playing sports during his youth."
+}
+];
 
         const WeatherType = {
             Sunny: '☀️',
@@ -426,67 +1996,54 @@
         };
 
         /*********************************************************
-         * COMPONENT: WORD OF THE DAY MODAL
+         * COMPONENT: WORD OF THE DAY TILE (UPDATED)
          *********************************************************/
         const WordOfTheDay = ({ highContrast }) => {
-            const [isOpen, setIsOpen] = React.useState(false);
-            const [loading, setLoading] = React.useState(false);
             const [wordData, setWordData] = React.useState(null);
+            const [isOpen, setIsOpen] = React.useState(false);
 
-            const fetchWord = async () => {
-                setLoading(true);
-                setIsOpen(true);
-                setWordData(null);
+            React.useEffect(() => {
+                // Seed based on date so it's consistent for the whole day
+                const now = new Date();
+                const start = new Date(now.getFullYear(), 0, 0);
+                const diff = now - start;
+                const oneDay = 1000 * 60 * 60 * 24;
+                const dayOfYear = Math.floor(diff / oneDay);
                 
-                // Pick a random word from the safe list
-                const randomWord = KID_FRIENDLY_WORDS[Math.floor(Math.random() * KID_FRIENDLY_WORDS.length)];
-                
-                try {
-                    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${randomWord}`);
-                    const data = await response.json();
-                    
-                    if (Array.isArray(data) && data.length > 0) {
-                        const entry = data[0];
-                        const phonetic = entry.phonetics.find(p => p.audio)?.audio || null;
-                        // Try to find a meaning with a clear definition
-                        const meaning = entry.meanings[0];
-                        const def = meaning?.definitions[0];
-                        
-                        setWordData({
-                            word: entry.word,
-                            phoneticText: entry.phonetic,
-                            audioUrl: phonetic,
-                            partOfSpeech: meaning?.partOfSpeech,
-                            definition: def?.definition,
-                            example: def?.example
-                        });
-                    }
-                } catch (e) {
-                    console.error("Dictionary API error", e);
-                } finally {
-                    setLoading(false);
+                if (LOCAL_DICTIONARY.length > 0) {
+                    const index = dayOfYear % LOCAL_DICTIONARY.length;
+                    setWordData(LOCAL_DICTIONARY[index]);
                 }
+            }, []);
+
+            if (!wordData) return null;
+
+            // Helper for examples which can be string or object
+            const getExample = (ex) => {
+                if (typeof ex === 'string') return ex;
+                if (typeof ex === 'object' && ex !== null) return Object.values(ex)[0];
+                return '';
             };
 
-            const playWordAudio = (url) => {
-                if(url) new Audio(url).play();
-            };
+            const example = getExample(wordData.examples);
 
             return (
-                <>
+                <div className="flex justify-center w-full">
                     <button 
-                        onClick={fetchWord}
-                        className={`mt-6 px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all transform hover:scale-105 flex items-center gap-2 mx-auto w-64 justify-center
-                            ${highContrast ? 'bg-purple-600 border-2 border-white text-white' : 'bg-purple-100 text-purple-700 hover:bg-purple-200'}`}
+                        onClick={() => setIsOpen(true)}
+                        className={`px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all transform hover:scale-105 flex items-center gap-2 shadow-md
+                            ${highContrast 
+                                ? 'bg-purple-600 border-2 border-white text-white hover:bg-purple-500' 
+                                : 'bg-purple-100 text-purple-900 hover:bg-purple-200 border border-purple-200'}`}
                     >
-                        <span>✨</span> Word of the Day
+                        <span>📖</span> Word of the Day
                     </button>
 
                     {isOpen && (
-                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setIsOpen(false)}>
-                            <div 
-                                className={`relative w-full max-w-lg p-8 rounded-2xl shadow-2xl animate-pop-in cursor-auto
-                                    ${highContrast ? 'bg-black border-2 border-white text-white' : 'bg-white text-gray-800'}`}
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)}>
+                             <div 
+                                className={`relative w-full max-w-lg p-8 rounded-2xl shadow-2xl animate-pop-in cursor-auto text-left
+                                    ${highContrast ? 'bg-gray-900 border-2 border-white text-white' : 'bg-white text-gray-800'}`}
                                 onClick={e => e.stopPropagation()}
                             >
                                 <button 
@@ -496,52 +2053,39 @@
                                     ×
                                 </button>
 
-                                {loading ? (
-                                    <div className="flex flex-col items-center py-8">
-                                        <div className="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-                                        <p>Opening the dictionary...</p>
+                                <div className="flex flex-col gap-1 mb-6">
+                                    <span className={`text-xs font-bold uppercase tracking-widest ${highContrast ? 'text-yellow-400' : 'text-purple-600'}`}>
+                                        Word of the Day
+                                    </span>
+                                    <div className="flex items-baseline gap-3 flex-wrap">
+                                        <h2 className="text-4xl font-bold capitalize">{wordData.word}</h2>
+                                        <span className="italic opacity-60 text-lg">({wordData.partsOfSpeech.join(', ')})</span>
                                     </div>
-                                ) : wordData ? (
-                                    <div className="text-center">
-                                        <div className="text-sm uppercase tracking-widest opacity-50 mb-2">Word of the Day</div>
-                                        <h2 className="text-5xl font-bold mb-2 capitalize text-purple-600">{wordData.word}</h2>
-                                        
-                                        <div className="flex justify-center items-center gap-3 mb-6 opacity-70">
-                                            <span className="italic">{wordData.partOfSpeech}</span>
-                                            {wordData.phoneticText && <span>• {wordData.phoneticText}</span>}
-                                            {wordData.audioUrl && (
-                                                <button 
-                                                    onClick={() => playWordAudio(wordData.audioUrl)}
-                                                    className="ml-2 p-2 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 transition-colors"
-                                                    title="Listen to pronunciation"
-                                                >
-                                                    🔊
-                                                </button>
-                                            )}
-                                        </div>
+                                </div>
 
-                                        <div className={`p-6 rounded-xl mb-6 text-left ${highContrast ? 'bg-gray-900 border border-white' : 'bg-purple-50'}`}>
-                                            <p className="text-xl font-medium mb-2 leading-relaxed">
-                                                {wordData.definition}
-                                            </p>
-                                            {wordData.example && (
-                                                <p className="text-lg italic opacity-70 mt-4 border-l-4 border-purple-300 pl-4">
-                                                    "{wordData.example}"
-                                                </p>
-                                            )}
-                                        </div>
-                                        
-                                        <p className="text-sm opacity-50">Who can use "{wordData.word}" in a sentence today?</p>
-                                    </div>
-                                ) : (
-                                    <div className="text-center py-8">
-                                        <p>Oops! Couldn't find a word right now.</p>
+                                <p className="text-xl font-medium leading-relaxed mb-6 opacity-90 border-l-4 pl-4 border-gray-300">
+                                    {wordData.definition}
+                                </p>
+
+                                {example && (
+                                    <div className={`p-4 rounded-xl ${highContrast ? 'bg-gray-800 border border-yellow-400' : 'bg-purple-50 border border-purple-100'} text-lg italic opacity-80`}>
+                                        <span className="not-italic font-bold text-xs block mb-1 opacity-50 uppercase">Example</span>
+                                        "{example}"
                                     </div>
                                 )}
+                                
+                                <div className="mt-8 flex justify-center">
+                                    <button 
+                                        onClick={() => setIsOpen(false)}
+                                        className={`px-6 py-2 rounded-lg font-bold text-sm transition-colors ${highContrast ? 'bg-white text-black hover:bg-gray-200' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                                    >
+                                        Close
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     )}
-                </>
+                </div>
             );
         };
 
@@ -612,10 +2156,10 @@
             };
 
             return (
-                <>
+                <div className="flex justify-center w-full">
                     <button 
                         onClick={fetchTrivia}
-                        className={`mt-4 px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all transform hover:scale-105 flex items-center gap-2 mx-auto w-64 justify-center
+                        className={`mt-4 px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all transform hover:scale-105 flex items-center gap-2
                             ${highContrast ? 'bg-yellow-500 border-2 border-white text-black' : 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200'}`}
                     >
                         <span>🧠</span> Brain Spark
@@ -705,7 +2249,7 @@
                             </div>
                         </div>
                     )}
-                </>
+                </div>
             );
         };
 
@@ -742,7 +2286,7 @@
                         </h3>
                     </div>
                     
-                    <div className="flex flex-col items-center mt-8 gap-2">
+                    <div className="flex flex-col items-center mt-12 gap-6 w-full px-4">
                         <WordOfTheDay highContrast={highContrast} />
                         <BrainSpark highContrast={highContrast} />
                     </div>
@@ -915,188 +2459,85 @@
                 return entry ? entry[0] : "something";
             };
 
-            const weatherString = observations.length > 0 
-                ? observations.map(iconToText).join(" and ")
-                : "unknown";
-
+            const weatherString = observations.map(iconToText).join(", ");
             const ttsText = observations.length > 0
-                ? `Today the weather is ${weatherString}.`
-                : "Today the weather is... Drag the weather icons to the box.";
+                ? `The weather is ${weatherString}.`
+                : "What is the weather like? Drag the icons to the box.";
 
             return (
                 <div className="text-center w-full animate-fade-in relative">
                     <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-6 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today the weather is...</h2>
-                    <div className="flex flex-wrap justify-center gap-4 mb-10">
-                        {weatherOptions.map(icon => (
-                            <div
-                                key={icon}
+                    <h2 className={`text-3xl font-medium mb-8 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Weather Report</h2>
+                    
+                    <div className="flex flex-wrap justify-center gap-4 mb-12">
+                        {weatherOptions.map((icon, idx) => (
+                            <div 
+                                key={idx}
                                 draggable
                                 onDragStart={(e) => handleDragStart(e, icon)}
-                                className="text-5xl cursor-grab hover:scale-125 transition-transform select-none p-2"
+                                className="text-5xl cursor-grab hover:scale-110 transition-transform active:scale-90"
                             >
                                 {icon}
                             </div>
                         ))}
                     </div>
+
                     <div 
                         onDrop={handleDrop}
                         onDragOver={(e) => e.preventDefault()}
-                        className={`min-h-[160px] max-w-2xl mx-auto p-4 rounded-xl flex items-center justify-center gap-6 ${highContrast ? 'border-4 border-dashed border-blue-400 bg-gray-900' : 'border-4 border-dashed border-blue-200 bg-blue-50/50'}`}
+                        className={`max-w-2xl mx-auto min-h-[160px] p-6 rounded-xl flex flex-wrap items-center justify-center gap-6 transition-colors ${highContrast ? 'border-4 border-dashed border-blue-400 bg-gray-900' : 'border-4 border-dashed border-blue-200 bg-blue-50'}`}
                     >
-                        {observations.length === 0 && <p className="opacity-50 text-xl">Drop up to 4 icons here</p>}
-                        {observations.map((icon, index) => (
-                            <div 
-                                key={index} 
-                                onClick={() => setObservations(prev => prev.filter((_, i) => i !== index))}
-                                className="text-7xl cursor-pointer hover:scale-90 transition-transform animate-pop-in"
-                            >
-                                {icon}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            );
-        };
-
-        const LiveWeather = ({ highContrast }) => {
-            const [loading, setLoading] = React.useState(false);
-            const [data, setData] = React.useState(null);
-            const [aqData, setAqData] = React.useState(null);
-
-            const fetchWeatherAndAQ = async () => {
-                setLoading(true);
-                
-                // 1. Simulated Weather
-                const weatherPromise = new Promise(resolve => {
-                    setTimeout(() => {
-                        resolve({
-                            temp: 19,
-                            desc: "Clear skies, light breeze",
-                            icon: "☀️"
-                        });
-                    }, 1000);
-                });
-
-                // 2. Real OpenAQ Data for Seaford/Melbourne
-                // Coords approx Seaford: -38.106, 145.136. Radius 25km.
-                const aqPromise = (async () => {
-                    try {
-                        const res = await fetch('https://api.openaq.org/v2/latest?coordinates=-38.106,145.136&radius=25000&limit=1');
-                        const jsonData = await res.json();
-                        
-                        if (jsonData.results && jsonData.results.length > 0) {
-                            // Look for pm25
-                            const measurements = jsonData.results[0].measurements;
-                            const pm25 = measurements.find(m => m.parameter === 'pm25');
-                            
-                            if (pm25) {
-                                const val = pm25.value;
-                                // Simple AQI logic (PM2.5 ug/m3)
-                                if (val <= 12) return { status: 'Good', color: 'green', emoji: '🟢', msg: "It’s a great day for outside play!" };
-                                if (val <= 35) return { status: 'Moderate', color: 'yellow', emoji: '🟡', msg: "Air is okay, but let's take it easy." };
-                                return { status: 'Unhealthy', color: 'red', emoji: '🔴', msg: "The air is hazy. Better to play inside today." };
-                            }
-                        }
-                        return null; 
-                    } catch (e) {
-                        console.error("OpenAQ Error:", e);
-                        return null;
-                    }
-                })();
-
-                const [wData, aData] = await Promise.all([weatherPromise, aqPromise]);
-                setData(wData);
-                setAqData(aData);
-                setLoading(false);
-            };
-
-            React.useEffect(() => { fetchWeatherAndAQ(); }, []);
-
-            const ttsText = data 
-                ? `In Seaford, it is currently ${data.temp} degrees celsius with ${data.desc}. ${aqData ? `Air quality is ${aqData.status}. ${aqData.msg}` : ''}`
-                : "Checking the live weather.";
-
-            return (
-                <div className="text-center w-full animate-fade-in relative">
-                    <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-8 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Live Weather (Seaford, VIC)</h2>
-                    
-                    <div className="flex flex-col md:flex-row gap-6 justify-center items-stretch max-w-3xl mx-auto">
-                        {/* Weather Card */}
-                        <div className={`flex-1 p-8 rounded-2xl transition-all flex flex-col justify-center items-center ${highContrast ? 'bg-gray-800 border-2 border-white' : 'bg-gradient-to-br from-blue-400 to-blue-600 text-white shadow-xl'}`}>
-                            {loading ? (
-                                <div className="flex flex-col items-center py-6">
-                                    <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
-                                    <p className="text-xl">Checking the sky...</p>
-                                </div>
-                            ) : data ? (
-                                <div className="animate-fade-in">
-                                    <div className="text-8xl mb-4 drop-shadow-md">{data.icon}</div>
-                                    <div className="text-6xl font-bold mb-2">{data.temp}°C</div>
-                                    <div className="text-xl font-medium opacity-90">{data.desc}</div>
-                                </div>
-                            ) : (
-                                <button onClick={fetchWeatherAndAQ} className="px-6 py-3 bg-white text-blue-600 rounded-full font-bold">Retry</button>
-                            )}
-                        </div>
-
-                        {/* Air Quality Card */}
-                        {!loading && aqData && (
-                             <div className={`flex-1 p-8 rounded-2xl transition-all flex flex-col justify-center items-center animate-slide-up
-                                ${highContrast 
-                                    ? `bg-black border-2 border-${aqData.color}-400 text-white` 
-                                    : `bg-${aqData.color}-50 border-2 border-${aqData.color}-200 text-${aqData.color}-900 shadow-lg`
-                                }`}>
-                                <div className="text-sm uppercase tracking-widest opacity-60 mb-4 font-bold">Air We Breathe</div>
-                                <div className="text-6xl mb-4">{aqData.emoji}</div>
-                                <div className="text-3xl font-bold mb-2">{aqData.status}</div>
-                                <p className="text-lg opacity-80 leading-relaxed max-w-[200px]">
-                                    "{aqData.msg}"
-                                </p>
-                            </div>
+                        {observations.length > 0 ? (
+                            observations.map((icon, idx) => (
+                                <div key={idx} className="text-6xl animate-pop-in">{icon}</div>
+                            ))
+                        ) : (
+                            <p className="opacity-50 text-xl w-full">Drop weather icons here</p>
                         )}
                     </div>
-                    
-                    <div className="mt-6 text-xs opacity-40">
-                        Weather data simulated • Air quality via OpenAQ
-                    </div>
+                    {observations.length > 0 && (
+                        <button 
+                            onClick={() => setObservations([])}
+                            className="mt-6 text-sm underline opacity-60 hover:opacity-100"
+                        >
+                            Clear
+                        </button>
+                    )}
                 </div>
             );
         };
 
-        /*********************************************************
-         * COMPONENT: SEASONS
-         *********************************************************/
-        const SeasonsSelector = ({ highContrast }) => {
-            const [activeSeason, setActiveSeason] = React.useState(null);
-            const seasons = [
-                { id: 'summer', label: 'Summer', color: 'bg-yellow-500', icon: '🏖️' },
-                { id: 'autumn', label: 'Autumn', color: 'bg-orange-500', icon: '🍂' },
-                { id: 'winter', label: 'Winter', color: 'bg-blue-500', icon: '❄️' },
-                { id: 'spring', label: 'Spring', color: 'bg-green-500', icon: '🌱' },
+        const FeelingsCheckin = ({ highContrast }) => {
+            const zones = [
+                { name: "Blue Zone", color: "bg-blue-400", borderColor: "border-blue-600", emoji: "😢", desc: "Sad, Tired, Sick" },
+                { name: "Green Zone", color: "bg-green-400", borderColor: "border-green-600", emoji: "😊", desc: "Happy, Calm, Focused" },
+                { name: "Yellow Zone", color: "bg-yellow-400", borderColor: "border-yellow-600", emoji: "😐", desc: "Frustrated, Worried, Silly" },
+                { name: "Red Zone", color: "bg-red-500", borderColor: "border-red-700", emoji: "😡", desc: "Mad, Angry, Yelling" },
             ];
 
-            const ttsText = activeSeason 
-                ? `It is currently ${seasons.find(s => s.id === activeSeason).label}.` 
-                : "What season is it? Tap the correct season.";
+            const [selected, setSelected] = React.useState(null);
+
+            const ttsText = selected 
+                ? `You selected the ${selected.name}. ${selected.desc}.`
+                : "How are you feeling? Select a zone.";
 
             return (
                 <div className="text-center w-full animate-fade-in relative">
                     <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-10 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>What season is it?</h2>
-                    <div className="grid grid-cols-2 gap-6 max-w-2xl mx-auto">
-                        {seasons.map(season => (
+                    <h2 className={`text-3xl font-medium mb-8 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>How are you feeling?</h2>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                        {zones.map((zone) => (
                             <button
-                                key={season.id}
-                                onClick={() => setActiveSeason(season.id)}
-                                className={`p-8 rounded-xl text-2xl font-bold transition-all transform hover:scale-105 flex flex-col items-center justify-center gap-4
-                                    ${activeSeason === season.id ? 'ring-4 ring-offset-4 ring-primary scale-105' : 'opacity-80 hover:opacity-100'}
-                                    ${highContrast ? 'border-2 border-white bg-gray-900 text-white' : `${season.color} text-white shadow-lg`}
-                                `}
+                                key={zone.name}
+                                onClick={() => setSelected(zone)}
+                                className={`p-6 rounded-2xl transition-all transform hover:scale-105 ${
+                                    highContrast ? 'border-4' : 'shadow-lg border-b-8'
+                                } ${zone.color} ${zone.borderColor} ${selected?.name === zone.name ? 'ring-4 ring-offset-4 ring-black scale-105' : 'opacity-90 hover:opacity-100'} text-black`}
                             >
-                                <span className="text-5xl">{season.icon}</span>
-                                {season.label}
+                                <div className="text-6xl mb-2">{zone.emoji}</div>
+                                <h3 className="text-2xl font-bold">{zone.name}</h3>
+                                <p className="font-medium opacity-80">{zone.desc}</p>
                             </button>
                         ))}
                     </div>
@@ -1104,335 +2545,151 @@
             );
         };
 
-        const WurundjeriSeasons = ({ highContrast }) => {
-            const [currentSeason, setCurrentSeason] = React.useState(null);
-
-            React.useEffect(() => {
-                const month = new Date().getMonth();
-                let seasonData;
-                if (month === 0 || month === 1) seasonData = { name: 'Biderap', meaning: 'Dry Season', months: 'Jan - Feb' };
-                else if (month === 2) seasonData = { name: 'Iuk', meaning: 'Eel Season', months: 'March' };
-                else if (month >= 3 && month <= 6) seasonData = { name: 'Waring', meaning: 'Wombat Season', months: 'Apr - Jul' };
-                else if (month === 7) seasonData = { name: 'Guling', meaning: 'Orchid Season', months: 'August' };
-                else if (month >= 8 && month <= 9) seasonData = { name: 'Poorneet', meaning: 'Tadpole Season', months: 'Sep - Oct' };
-                else seasonData = { name: 'Garrawang', meaning: 'Kangaroo Apple Season', months: 'Nov - Dec' };
-                setCurrentSeason(seasonData);
-            }, []);
-
-            const cardClass = highContrast 
-                ? "border-2 border-white bg-black text-white" 
-                : "bg-orange-50 border-l-8 border-orange-500 text-gray-800 shadow-md";
-
-            const ttsText = currentSeason 
-                ? `The current Wurundjeri season is ${currentSeason.name}, which means ${currentSeason.meaning}. This occurs during ${currentSeason.months.replace('-', 'to')}.` 
-                : "Loading Wurundjeri seasons.";
-
-            return (
-                <div className="text-center w-full animate-fade-in relative">
-                    <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-4 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>The Wurundjeri seasons</h2>
-                    <p className="mb-10 opacity-70 max-w-2xl mx-auto">Connecting with Country means understanding the land's own rhythm.</p>
-                    {currentSeason && (
-                        <div className={`max-w-3xl mx-auto p-10 rounded-xl text-left transition-all animate-slide-up ${cardClass}`}>
-                            <div className="text-sm uppercase tracking-widest opacity-60 mb-2">Current Season</div>
-                            <h3 className="text-5xl font-bold mb-4 font-handwriting text-orange-600 dark:text-orange-400">{currentSeason.name}</h3>
-                            <div className="text-2xl font-medium mb-2">{currentSeason.meaning}</div>
-                            <div className="text-xl opacity-70">{currentSeason.months}</div>
-                        </div>
-                    )}
-                </div>
-            );
-        };
-
-        /*********************************************************
-         * COMPONENT: SPACE SLIDE (NASA APOD)
-         *********************************************************/
-        const SpaceSlide = ({ highContrast }) => {
-            const [data, setData] = React.useState(null);
+        const ISSTracker = ({ highContrast }) => {
+            const [coords, setCoords] = React.useState(null);
             const [loading, setLoading] = React.useState(true);
-            const [error, setError] = React.useState(null);
 
-            React.useEffect(() => {
-                const fetchApod = async () => {
-                    try {
-                        // Using DEMO_KEY. 
-                        const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
-                        if (!response.ok) throw new Error('Failed to contact NASA');
-                        const json = await response.json();
-                        setData(json);
-                    } catch (err) {
-                        console.error(err);
-                        setError('Space control is offline right now. 🚀');
-                    } finally {
-                        setLoading(false);
-                    }
-                };
-                fetchApod();
-            }, []);
-
-            const containerClass = highContrast 
-                ? "border-2 border-white bg-black text-white" 
-                : "bg-indigo-950 text-white shadow-2xl";
-
-            if (loading) {
-                return (
-                     <div className="text-center w-full h-full flex flex-col items-center justify-center animate-fade-in relative">
-                         <TTSButton text="Contacting the telescope. Please wait." highContrast={highContrast} />
-                        <h2 className={`text-3xl font-medium mb-8 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today in Space</h2>
-                        <div className="animate-pulse flex flex-col items-center max-w-4xl mx-auto w-full">
-                            <div className={`h-96 w-full rounded-xl mb-4 ${highContrast ? 'bg-gray-800' : 'bg-gray-200'}`}></div>
-                            <div className={`h-4 w-48 rounded mb-2 ${highContrast ? 'bg-gray-800' : 'bg-gray-300'}`}></div>
-                            <p className="opacity-60">Contacting the telescope...</p>
-                        </div>
-                    </div>
-                );
-            }
-
-            if (error || !data) {
-                return (
-                     <div className="text-center w-full h-full flex flex-col items-center justify-center animate-fade-in relative">
-                         <TTSButton text="Space control is offline." highContrast={highContrast} />
-                        <h2 className={`text-3xl font-medium mb-8 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today in Space</h2>
-                        <div className="p-8 rounded-xl bg-gray-100 text-gray-800 inline-block">
-                            <span className="text-4xl mb-2 block">🛰️</span>
-                            <p>{error || "No data received."}</p>
-                        </div>
-                    </div>
-                );
-            }
-
-            // Heuristic: Take the first 2 sentences for a kid-friendly summary
-            const summary = data.explanation ? (data.explanation.split('. ').slice(0, 2).join('. ') + '.') : "Check out this amazing view from space!";
-            
-            const ttsText = `Today in Space. ${data.title}. ${summary}. What do you notice? What do you wonder?`;
-
-            return (
-                <div className="text-center w-full h-full flex flex-col items-center justify-center animate-fade-in relative">
-                    <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-6 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today in Space</h2>
-                    
-                    <div className={`w-full max-w-6xl rounded-2xl overflow-hidden flex flex-col md:flex-row ${containerClass}`}>
-                        {/* Media Section */}
-                        <div className="md:w-2/3 bg-black flex items-center justify-center min-h-[400px]">
-                            {data.media_type === 'video' ? (
-                                <iframe 
-                                    src={data.url} 
-                                    title={data.title}
-                                    className="w-full h-full aspect-video border-0"
-                                    allowFullScreen
-                                />
-                            ) : (
-                                <img 
-                                    src={data.url} 
-                                    alt={data.title} 
-                                    className="w-full h-full object-contain max-h-[600px]"
-                                />
-                            )}
-                        </div>
-
-                        {/* Info Section */}
-                        <div className="md:w-1/3 p-8 text-left flex flex-col justify-center bg-opacity-90 relative">
-                            <div className="mb-auto">
-                                <div className="text-xs uppercase tracking-widest text-yellow-400 mb-2">NASA Astronomy Picture of the Day</div>
-                                <h3 className="text-2xl font-bold mb-4 leading-tight text-white">{data.title}</h3>
-                                
-                                <div className="bg-white/5 rounded-lg p-4 mb-6 backdrop-blur-sm">
-                                    <p className="text-lg text-gray-100 leading-relaxed font-light">
-                                        {summary}
-                                    </p>
-                                </div>
-                            </div>
-                            
-                            {/* The "Window" Prompt */}
-                            <div className={`p-6 rounded-xl mt-4 transform transition-transform hover:scale-[1.02] ${highContrast ? 'bg-gray-800 border-2 border-white' : 'bg-gradient-to-br from-purple-900/50 to-blue-900/50 border border-white/20 shadow-inner'}`}>
-                                <h4 className="font-bold text-yellow-300 mb-2 uppercase text-xs tracking-wider">Today's Wonder Question</h4>
-                                <p className="text-2xl font-handwriting text-white italic">
-                                    "What do you notice? <br/>What do you wonder?"
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            );
-        };
-
-        /*********************************************************
-         * COMPONENT: ZONES OF REGULATION
-         *********************************************************/
-        const ZonesOfRegulation = ({ highContrast }) => {
-            const [selectedZone, setSelectedZone] = React.useState(null);
-            const zones = [
-                { id: 'blue', label: 'Blue Zone', desc: 'Tired, Sad, Sick, Bored', bg: 'bg-blue-500', hcBorder: 'border-blue-400' },
-                { id: 'green', label: 'Green Zone', desc: 'Happy, Focused, Calm', bg: 'bg-green-500', hcBorder: 'border-green-400' },
-                { id: 'yellow', label: 'Yellow Zone', desc: 'Frustrated, Worried, Silly', bg: 'bg-yellow-400', hcBorder: 'border-yellow-400' },
-                { id: 'red', label: 'Red Zone', desc: 'Mad, Angry, Terrified', bg: 'bg-red-500', hcBorder: 'border-red-500' },
-            ];
-
-            const ttsText = selectedZone 
-                ? `I am in the ${zones.find(z => z.id === selectedZone).label}.` 
-                : "How are you feeling today? Tap the zone that matches your feelings.";
-
-            return (
-                <div className="text-center w-full animate-fade-in relative">
-                    <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-4 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>How are you feeling?</h2>
-                    <p className="mb-8 text-xl opacity-80">Choose your zone. It's okay to be in any zone.</p>
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 w-full">
-                        {zones.map((zone) => {
-                            const isSelected = selectedZone === zone.id;
-                            return (
-                                <button
-                                    key={zone.id}
-                                    onClick={() => setSelectedZone(zone.id)}
-                                    className={`
-                                        p-6 rounded-xl flex flex-col items-center justify-between h-64 transition-all duration-300
-                                        ${isSelected ? 'scale-105 shadow-2xl ring-4 ring-offset-2 ring-gray-400 z-10' : 'hover:scale-105 hover:shadow-xl opacity-90 hover:opacity-100'}
-                                        ${highContrast 
-                                            ? `bg-black border-4 text-white ${zone.hcBorder}` 
-                                            : `${zone.bg} text-white`
-                                        }
-                                    `}
-                                >
-                                    <span className="text-2xl font-bold">{zone.label}</span>
-                                    <div className="mt-4 text-sm font-medium opacity-90 leading-relaxed">
-                                        {zone.desc}
-                                    </div>
-                                    {isSelected && <span className="text-3xl mt-4">✓</span>}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-            );
-        };
-
-        /*********************************************************
-         * COMPONENT: CLASS MANAGEMENT (Monitor & Timetable)
-         *********************************************************/
-        const MonitorSelector = ({ highContrast }) => {
-            const [monitor, setMonitor] = React.useState('?');
-            const [isChoosing, setIsChoosing] = React.useState(false);
-
-            const chooseMonitor = () => {
-                setIsChoosing(true);
-                let count = 0;
-                const interval = setInterval(() => {
-                    setMonitor(CLASS_LIST[Math.floor(Math.random() * CLASS_LIST.length)]);
-                    count++;
-                    if (count > 20) {
-                        clearInterval(interval);
-                        setIsChoosing(false);
-                    }
-                }, 100);
+            const fetchISS = async () => {
+                setLoading(true);
+                try {
+                    const res = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+                    const data = await res.json();
+                    setCoords(data);
+                } catch (e) {
+                    console.error("ISS Error", e);
+                } finally {
+                    setLoading(false);
+                }
             };
 
-            const ttsText = monitor !== '?' 
-                ? `Today's monitor is ${monitor}.` 
-                : "Who is today's monitor? Press the button to choose.";
+            React.useEffect(() => {
+                fetchISS();
+                const timer = setInterval(fetchISS, 5000);
+                return () => clearInterval(timer);
+            }, []);
+
+            const ttsText = coords 
+                ? `The International Space Station is at latitude ${coords.latitude.toFixed(2)} and longitude ${coords.longitude.toFixed(2)}.`
+                : "Tracking the space station.";
 
             return (
                 <div className="text-center w-full animate-fade-in relative">
                     <TTSButton text={ttsText} highContrast={highContrast} />
-                    <h2 className={`text-3xl font-medium mb-12 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today's Monitor is...</h2>
-                    <div className={`text-6xl md:text-8xl font-handwriting mb-12 h-32 flex items-center justify-center ${isChoosing ? 'opacity-70 blur-sm' : 'animate-pop-in'}`}>
-                        {monitor}
+                    <h2 className={`text-3xl font-medium mb-2 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Space Station Tracker 🛰️</h2>
+                    <p className="mb-8 opacity-70">Live location of the ISS</p>
+
+                    <div className={`max-w-xl mx-auto p-8 rounded-2xl flex flex-col items-center justify-center min-h-[200px] ${highContrast ? 'bg-gray-900 border-2 border-white' : 'bg-black text-white shadow-2xl'}`}>
+                        {loading && !coords ? (
+                            <div className="animate-spin text-4xl">🌍</div>
+                        ) : coords ? (
+                            <div className="space-y-4 animate-pop-in">
+                                <div className="text-6xl mb-4">🛸</div>
+                                <div className="grid grid-cols-2 gap-8 text-left">
+                                    <div>
+                                        <div className="text-xs uppercase tracking-widest opacity-50">Latitude</div>
+                                        <div className="text-3xl font-mono text-green-400">{coords.latitude.toFixed(4)}°</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-xs uppercase tracking-widest opacity-50">Longitude</div>
+                                        <div className="text-3xl font-mono text-blue-400">{coords.longitude.toFixed(4)}°</div>
+                                    </div>
+                                </div>
+                                <div className="mt-4 pt-4 border-t border-gray-700 text-sm opacity-50">
+                                    Velocity: {Math.round(coords.velocity)} km/h
+                                </div>
+                            </div>
+                        ) : (
+                            <p>Signal lost...</p>
+                        )}
                     </div>
-                    <button
-                        onClick={chooseMonitor}
-                        disabled={isChoosing}
-                        className={`px-8 py-4 text-xl rounded-full font-bold transition-all ${highContrast 
-                            ? 'bg-yellow-400 text-black border-2 border-white hover:bg-yellow-300' 
-                            : 'bg-primary text-white shadow-lg hover:scale-105 active:scale-95'}`}
-                    >
-                        {isChoosing ? 'Choosing...' : 'Choose Monitor ✨'}
-                    </button>
                 </div>
             );
         };
 
-        const DailyTimetable = ({ highContrast }) => {
-            const [schedule, setSchedule] = React.useState([]);
+        const DictionarySlide = ({ highContrast }) => {
+            const [searchTerm, setSearchTerm] = React.useState('');
+            
+            // Filter LOCAL_DICTIONARY
+            const filteredWords = React.useMemo(() => {
+                if (!searchTerm) return LOCAL_DICTIONARY;
+                return LOCAL_DICTIONARY.filter(w => w.word.toLowerCase().includes(searchTerm.toLowerCase()));
+            }, [searchTerm]);
 
-            React.useEffect(() => {
-                const day = new Date().getDay();
-                const todaySchedule = TIMETABLES[day] || TIMETABLES[1];
-                setSchedule(todaySchedule);
-            }, []);
-
-            const itemClass = highContrast
-                ? "bg-gray-900 border-b border-gray-700 text-white"
-                : "bg-white border-b border-gray-100 hover:bg-gray-50 text-gray-800";
-
-            const scheduleText = schedule.map(item => `${item.time}, ${item.activity}`).join(". ");
-            const ttsText = `Today's Plan. ${scheduleText}`;
+            const ttsText = "Class Dictionary. Search for a word.";
 
             return (
-                <div className="w-full max-w-2xl mx-auto animate-fade-in relative">
-                    <TTSButton text={ttsText} highContrast={highContrast} className="!-left-12 !top-0" />
-                    <h2 className={`text-3xl font-medium mb-8 text-center ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Today's Plan</h2>
-                    <div className={`rounded-2xl overflow-hidden ${highContrast ? 'border-2 border-white' : 'shadow-xl bg-white'}`}>
-                        {schedule.map((item, index) => (
-                            <div 
-                                key={index}
-                                className={`flex items-center p-5 transition-colors ${itemClass} ${index === schedule.length - 1 ? 'border-b-0' : ''}`}
-                            >
-                                <div className="w-20 font-bold opacity-60 text-sm md:text-base">{item.time}</div>
-                                <div className="text-3xl mr-6 select-none">{item.icon}</div>
-                                <div className="text-xl font-medium flex-1">{item.activity}</div>
-                            </div>
-                        ))}
+                <div className="text-center w-full animate-fade-in relative h-full flex flex-col">
+                    <TTSButton text={ttsText} highContrast={highContrast} />
+                    <h2 className={`text-3xl font-medium mb-6 ${highContrast ? 'text-yellow-400' : 'text-primary'}`}>Class Dictionary</h2>
+                    
+                    <input 
+                        type="text"
+                        placeholder="Search for a word..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className={`w-full max-w-lg mx-auto p-4 rounded-xl text-lg mb-6 outline-none transition-all ${highContrast ? 'bg-gray-800 border-2 border-white text-white focus:border-yellow-400' : 'bg-gray-100 border-2 border-transparent focus:bg-white focus:border-primary focus:shadow-lg'}`}
+                    />
+
+                    <div className="flex-grow overflow-y-auto pr-2 grid grid-cols-1 gap-4 text-left max-h-[500px]">
+                        {filteredWords.length > 0 ? (
+                            filteredWords.map((item, idx) => (
+                                <div key={idx} className={`p-4 rounded-xl ${highContrast ? 'bg-gray-900 border border-gray-700' : 'bg-gray-50 hover:bg-white hover:shadow-md transition-all'}`}>
+                                    <div className="flex justify-between items-baseline mb-1">
+                                        <h3 className="text-xl font-bold capitalize">{item.word}</h3>
+                                        <span className="text-sm opacity-50 italic">{item.partsOfSpeech.join(', ')}</span>
+                                    </div>
+                                    <p className="mb-2 opacity-90">{item.definition}</p>
+                                    <div className={`text-sm pl-2 border-l-2 ${highContrast ? 'border-yellow-500' : 'border-blue-300'} opacity-70 italic`}>
+                                        "{typeof item.examples === 'string' ? item.examples : Object.values(item.examples)[0]}"
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <p className="opacity-50 text-center mt-10">No words found.</p>
+                        )}
                     </div>
                 </div>
             );
         };
 
-        /*********************************************************
-         * MAIN APP COMPONENT
-         *********************************************************/
         const App = () => {
             const [highContrast, setHighContrast] = React.useState(false);
-            const [currentSlide, setCurrentSlide] = React.useState(0);
+            const [currentPage, setCurrentPage] = React.useState(0);
 
-            const slides = [
+            // Updated Slides List
+            const SLIDES = [
                 <Welcome highContrast={highContrast} />,
                 <DateRepresentation highContrast={highContrast} />,
                 <DaySelector highContrast={highContrast} />,
                 <WeatherObservation highContrast={highContrast} />,
-                <LiveWeather highContrast={highContrast} />,
-                <SeasonsSelector highContrast={highContrast} />,
-                <WurundjeriSeasons highContrast={highContrast} />,
-                <SpaceSlide highContrast={highContrast} />,
-                <ZonesOfRegulation highContrast={highContrast} />,
-                <MonitorSelector highContrast={highContrast} />,
-                <DailyTimetable highContrast={highContrast} />,
+                <FeelingsCheckin highContrast={highContrast} />,
+                <ISSTracker highContrast={highContrast} />,
+                <DictionarySlide highContrast={highContrast} />
             ];
 
-            const handleNext = () => {
-                if (currentSlide < slides.length - 1) setCurrentSlide(prev => prev + 1);
-            };
-
-            const handlePrev = () => {
-                if (currentSlide > 0) setCurrentSlide(prev => prev - 1);
-            };
+            const toggleHighContrast = () => setHighContrast(prev => !prev);
+            const nextPage = () => setCurrentPage(p => Math.min(p + 1, SLIDES.length - 1));
+            const prevPage = () => setCurrentPage(p => Math.max(p - 1, 0));
 
             return (
-                <Layout
-                    highContrast={highContrast}
-                    toggleHighContrast={() => setHighContrast(!highContrast)}
-                    currentPage={currentSlide}
-                    totalPages={slides.length}
-                    onNext={handleNext}
-                    onPrev={handlePrev}
-                >
-                    <div className="w-full h-full flex items-center justify-center">
-                        {slides[currentSlide]}
-                    </div>
-                </Layout>
+                <div className={highContrast ? 'hc-mode' : ''}>
+                    <Layout 
+                        highContrast={highContrast} 
+                        toggleHighContrast={toggleHighContrast}
+                        currentPage={currentPage}
+                        totalPages={SLIDES.length}
+                        onNext={nextPage}
+                        onPrev={prevPage}
+                    >
+                        {SLIDES[currentPage]}
+                    </Layout>
+                </div>
             );
         };
 
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+<script type="module" src="/index.tsx"></script>
 </body>
 </html>
